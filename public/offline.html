@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E1728" />
+    <title>Sin conexión · FleteYa</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #0e1728;
+        color: #fff;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        text-align: center;
+      }
+      main { max-width: 340px; }
+      .logo { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+      .logo span { margin-left: 3px; padding: 1px 7px 3px; border-radius: 9px; background: #dff63a; color: #0e1728; }
+      .dot { width: 14px; height: 14px; margin: 40px auto 18px; border-radius: 50%; background: #dff63a; opacity: 0.9; }
+      h1 { font-size: 28px; letter-spacing: -0.02em; }
+      p.text { margin-top: 10px; color: rgb(255 255 255 / 0.7); line-height: 1.5; }
+      button {
+        margin-top: 28px;
+        width: 100%;
+        min-height: 52px;
+        border: 0;
+        border-radius: 18px;
+        background: #dff63a;
+        color: #0e1728;
+        font: inherit;
+        font-size: 17px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="logo">Flete<span>Ya</span></p>
+      <div class="dot" aria-hidden="true"></div>
+      <h1>Sin conexión</h1>
+      <p class="text">FleteYa necesita internet para mostrar tus envíos. Revisá tu conexión y volvé a intentar.</p>
+      <button id="retry" type="button">Reintentar</button>
+    </main>
+    <script>
+      document.getElementById("retry").addEventListener("click", function () {
+        location.reload();
+      });
+      window.addEventListener("online", function () {
+        location.reload();
+      });
+    </script>
+  </body>
+</html>

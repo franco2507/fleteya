@@ -1,0 +1,24 @@
+@'
+# Variables privadas
+.env
+.env.*
+!.env.example
+
+# Dependencias
+node_modules/
+
+# Archivos generados
+.next/
+out/
+build/
+dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Sistema
+.DS_Store
+Thumbs.db
+'@ | Set-Content .gitignore

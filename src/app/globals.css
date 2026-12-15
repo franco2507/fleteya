@@ -1,0 +1,416 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lime: #dff63a;
+  --color-navy: #0e1728;
+  --color-cream: #faf8f6;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 1px 2px rgb(14 23 40 / 0.04), 0 8px 24px rgb(14 23 40 / 0.06);
+  --shadow-lift: 0 2px 6px rgb(14 23 40 / 0.08), 0 18px 44px rgb(14 23 40 / 0.16);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-navy);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 2px;
+  }
+  button,
+  [role="button"],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 1rem;
+    padding: 0.8rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      transform 0.12s ease,
+      background-color 0.15s ease,
+      filter 0.15s ease,
+      box-shadow 0.15s ease;
+    user-select: none;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .btn-lime {
+    background: var(--color-lime);
+    color: var(--color-navy);
+    box-shadow: 0 6px 18px rgb(223 246 58 / 0.35);
+  }
+  .btn-lime:hover {
+    filter: brightness(0.95);
+  }
+  .btn-navy {
+    background: var(--color-navy);
+    color: #fff;
+  }
+  .btn-navy:hover {
+    background: #1a2740;
+  }
+  .btn-ghost {
+    background: rgb(14 23 40 / 0.06);
+    color: var(--color-navy);
+  }
+  .btn-ghost:hover {
+    background: rgb(14 23 40 / 0.1);
+  }
+  .btn-outline {
+    background: #fff;
+    color: var(--color-navy);
+    box-shadow: inset 0 0 0 1.5px rgb(14 23 40 / 0.14);
+  }
+  .btn-outline:hover {
+    background: rgb(14 23 40 / 0.04);
+  }
+  .btn-danger {
+    background: #fdecec;
+    color: #a61b1b;
+  }
+  .btn-danger:hover {
+    background: #fadcdc;
+  }
+  .btn-sm {
+    border-radius: 0.8rem;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.85rem;
+  }
+  .btn-lg {
+    border-radius: 1.15rem;
+    padding: 1rem 1.5rem;
+    font-size: 1.02rem;
+  }
+
+  .card {
+    min-width: 0;
+    border-radius: 1.5rem;
+    background: #fff;
+    padding: 1.25rem;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgb(14 23 40 / 0.05);
+  }
+  .card-navy {
+    border-radius: 1.75rem;
+    background: var(--color-navy);
+    color: #fff;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .input {
+    width: 100%;
+    border-radius: 1rem;
+    border: 1.5px solid rgb(14 23 40 / 0.12);
+    background: #fff;
+    padding: 0.75rem 0.95rem;
+    font-size: 1rem;
+    color: var(--color-navy);
+    outline: none;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .input::placeholder {
+    color: rgb(14 23 40 / 0.38);
+  }
+  .input:focus {
+    border-color: var(--color-navy);
+    box-shadow: 0 0 0 4px rgb(223 246 58 / 0.55);
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgb(14 23 40 / 0.85);
+  }
+  .hint {
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    color: rgb(14 23 40 / 0.55);
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 1.25rem;
+    background: #fff;
+    border: 1px solid rgb(14 23 40 / 0.06);
+    box-shadow: var(--shadow-soft);
+  }
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .table th {
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(14 23 40 / 0.55);
+    padding: 0.85rem 1rem;
+    white-space: nowrap;
+    border-bottom: 1px solid rgb(14 23 40 / 0.08);
+  }
+  .table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid rgb(14 23 40 / 0.05);
+    vertical-align: middle;
+  }
+  .table tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+/* ---------- App de celular ----------
+   FleteYa es una app de teléfono. En pantallas más anchas (tablet, computadora) se muestra igual:
+   una columna con el ancho de un teléfono, centrada. */
+@layer components {
+  .app-stage {
+    min-height: 100dvh;
+    background: color-mix(in srgb, var(--color-navy) 7%, var(--color-cream));
+  }
+  .app-shell {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    min-height: 100dvh;
+    margin-inline: auto;
+    background: var(--color-cream);
+  }
+  /* Elementos fijos (barra de navegación inferior) alineados con la columna de la app. */
+  .app-fixed {
+    position: fixed;
+    left: 50%;
+    width: 100%;
+    max-width: 480px;
+    transform: translateX(-50%);
+  }
+  @media (min-width: 481px) {
+    .app-shell {
+      box-shadow:
+        0 0 0 1px rgb(14 23 40 / 0.06),
+        0 30px 80px rgb(14 23 40 / 0.12);
+    }
+  }
+  /* Botones chicos cómodos para el dedo. */
+  .app-shell .btn-sm {
+    min-height: 40px;
+  }
+  @media (pointer: coarse) {
+    .btn-sm {
+      min-height: 40px;
+    }
+  }
+}
+
+@layer base {
+  a,
+  button,
+  [role="button"],
+  label,
+  summary {
+    touch-action: manipulation;
+  }
+  /* En iPhone, un campo con letra menor a 16 px hace que la pantalla se acerque sola al tocarlo. */
+  .app-shell :is(input, select, textarea) {
+    font-size: 16px !important;
+  }
+  @media (pointer: coarse) {
+    :is(input, select, textarea) {
+      font-size: 16px !important;
+    }
+  }
+}
+
+/* Animaciones */
+@keyframes fy-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fy-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgb(223 246 58 / 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(223 246 58 / 0);
+  }
+}
+@keyframes fy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.fy-rise {
+  animation: fy-rise 0.35s ease both;
+}
+.fy-ping {
+  animation: fy-ping 1.6s ease-out infinite;
+}
+.fy-spin {
+  animation: fy-spin 0.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fy-rise,
+  .fy-ping {
+    animation: none;
+  }
+}
+
+/* Patrón sutil de recorrido para tarjetas destacadas */
+.fy-route-bg {
+  background-image:
+    radial-gradient(circle at 88% 12%, rgb(223 246 58 / 0.22), transparent 42%),
+    radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size:
+    auto,
+    18px 18px;
+}
+
+/* Mapa (Leaflet) */
+.fy-map {
+  isolation: isolate;
+  z-index: 0;
+  background: #e9e6e1;
+}
+.fy-map .leaflet-container {
+  font-family: var(--font-sans);
+  background: #e9e6e1;
+}
+.fy-map .leaflet-tile {
+  filter: saturate(0.75) contrast(0.97);
+}
+/* El recorrido del pedido publicado es solo de lectura: deja pasar el scroll de la página. */
+.fy-map-readonly .leaflet-container {
+  cursor: default;
+  touch-action: pan-y !important;
+}
+.fy-map-readonly .leaflet-marker-icon,
+.fy-map-readonly .leaflet-overlay-pane {
+  cursor: default;
+  pointer-events: none;
+}
+.fy-map .leaflet-control-zoom {
+  border: 0 !important;
+  border-radius: 0.85rem !important;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgb(14 23 40 / 0.14) !important;
+  margin: 12px !important;
+}
+.fy-map .leaflet-control-zoom a {
+  background: #ffffff !important;
+  color: var(--color-navy) !important;
+  border-bottom: 1px solid rgb(14 23 40 / 0.08) !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  font-weight: 700 !important;
+  transition: background-color 0.15s ease;
+}
+.fy-map .leaflet-control-zoom a:hover {
+  background: #faf8f6 !important;
+  color: #000 !important;
+}
+.fy-map .leaflet-control-zoom a:last-child {
+  border-bottom: 0 !important;
+}
+.fy-marker {
+  background: none !important;
+  border: 0 !important;
+}
+.fy-pin {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  font: 800 14px/1 var(--font-display);
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px rgb(14 23 40 / 0.35);
+}
+.fy-pin-origin {
+  background: var(--color-lime);
+  color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+.fy-pin-dest {
+  background: var(--color-navy);
+  color: #fff;
+  border-color: #fff;
+}
+.fy-pin-order {
+  background: var(--color-lime);
+  color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+.fy-pin-stop {
+  background: #fff;
+  color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+.fy-pin-driver {
+  background: var(--color-navy);
+  color: var(--color-lime);
+  border-color: var(--color-lime);
+  border-radius: 12px;
+  animation: fy-ping 1.8s ease-out infinite;
+}
+.fy-me {
+  width: 18px;
+  height: 18px;
+  margin: 9px;
+  border-radius: 9999px;
+  background: var(--color-navy);
+  border: 3px solid var(--color-lime);
+  box-shadow: 0 0 0 6px rgb(223 246 58 / 0.35);
+}

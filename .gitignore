@@ -1,0 +1,26 @@
+# Variables privadas
+.env
+.env.*
+!.env.example
+
+# Dependencias
+node_modules/
+
+# Archivos generados
+.next/
+out/
+build/
+dist/
+
+# Logs
+npm-debug.log*
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Android y Gradle
+.gradle/
+**/.gradle/
+build/
+**/build/

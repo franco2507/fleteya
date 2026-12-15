@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ar.fleteya.app'
+    compileSdk 36
+    buildToolsVersion "36.0.0"
+
+    defaultConfig {
+        applicationId 'ar.fleteya.app'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+        def server = (project.findProperty('FLETEYA_APP_URL') ?: System.getenv('FLETEYA_APP_URL') ?: '').toString()
+        buildConfigField 'String', 'DEFAULT_SERVER_URL', '"' + server.replace('\\', '\\\\').replace('"', '\\"') + '"'
+    }
+
+    signingConfigs {
+        if (System.getenv('FLETEYA_KEYSTORE_FILE')) {
+            release {
+                storeFile file(System.getenv('FLETEYA_KEYSTORE_FILE'))
+                storePassword System.getenv('FLETEYA_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('FLETEYA_KEY_ALIAS')
+                keyPassword System.getenv('FLETEYA_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+        }
+        release {
+            minifyEnabled false
+            if (System.getenv('FLETEYA_KEYSTORE_FILE')) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig true }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.17.0'
+}
